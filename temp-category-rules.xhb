@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<homebank v="5.8.6">
+
+  <properties>
+    <prop key="account.base" name="Default currency">CAD</prop>
+  </properties>
+
+  <!-- Payees for import auto-assignment rules -->
+  <!-- Categories: defined only in FinancialRecord.xhb (source of truth) -->
+  <pay key="1" name="Veg Etobicoke"/>
+  <pay key="2" name="Costco Wholesale W531"/>
+  <pay key="3" name="Costco Gas W524"/>
+  <pay key="4" name="Payment Thank You/Paiemen"/>
+  <pay key="5" name="Glen Erin Animal Hospi"/>
+  <pay key="6" name="Fresh Prep Foods"/>
+  <pay key="7" name="Costco Wholesale W524"/>
+  <pay key="8" name="Javelin* Volleyball"/>
+  <pay key="9" name="Cycle Toronto"/>
+  <pay key="10" name="Hellofresh"/>
+  <pay key="11" name="Tail Blazers Etobicoke"/>
+  <pay key="12" name="Marshalls"/>
+  <pay key="13" name="Subway"/>
+  <pay key="14" name="Tim Hortons"/>
+  <pay key="15" name="Hairy Tales"/>
+  <pay key="16" name="Wal-Mart"/>
+  <pay key="17" name="Sobeys"/>
+  <pay key="18" name="Petro-Canada"/>
+  <pay key="19" name="Cineplex Junxion"/>
+  <pay key="20" name="Petsmart Inc."/>
+  <pay key="21" name="Osmows"/>
+  <pay key="22" name="Pet Valu"/>
+  <pay key="23" name="Shell C02197"/>
+  <pay key="24" name="Purchase Interest"/>
+  <pay key="25" name="Dollarama"/>
+  <pay key="26" name="Pizza Pizza"/>
+  <pay key="27" name="Jeff'S Nf Etobicoke"/>
+  <pay key="28" name="Parksmart Inc."/>
+  <pay key="29" name="Bike Share Toronto Par"/>
+  <pay key="30" name="Ikea Etobicoke"/>
+  <pay key="31" name="Wavey Ceviches"/>
+  <pay key="32" name="Costco Wholesale W162"/>
+  <pay key="33" name="Interest Reversal"/>
+  <pay key="34" name="Esso Circle K"/>
+  <pay key="35" name="Winners"/>
+  <pay key="36" name="Cosimo'S No Frills"/>
+
+  <!-- Auto-assignment rules (field 1 = memo/wording) -->
+  <asg key="1" name="Veg Etobicoke" exact="0" field="1" searchtext="VEG ETOBICOKE" payee="1" category="126"/>
+  <asg key="2" name="Costco Wholesale W531" exact="0" field="1" searchtext="COSTCO WHOLESALE" payee="2" category="128"/>
+  <asg key="3" name="Costco Gas W524" exact="0" field="1" searchtext="COSTCO GAS" payee="3" category="123"/>
+  <asg key="4" name="Payment Thank You/Paiemen" exact="0" field="1" searchtext="PAYMENT THANK YOU" payee="4" category="28"/>
+  <asg key="5" name="Glen Erin Animal Hospi" exact="0" field="1" searchtext="GLEN ERIN ANIMAL" payee="5" category="139"/>
+  <asg key="6" name="Fresh Prep Foods" exact="0" field="1" searchtext="FRESH PREP" payee="6" category="128"/>
+  <asg key="7" name="Costco Wholesale W524" exact="0" field="1" searchtext="COSTCO WHOLESALE" payee="7" category="128"/>
+  <asg key="8" name="Javelin* Volleyball" exact="0" field="1" searchtext="JAVELIN" payee="8" category="113"/>
+  <asg key="9" name="Cycle Toronto" exact="0" field="1" searchtext="CYCLE TORONTO" payee="9" category="113"/>
+  <asg key="10" name="Hellofresh" exact="0" field="1" searchtext="HELLOFRESH" payee="10" category="128"/>
+  <asg key="11" name="Tail Blazers Etobicoke" exact="0" field="1" searchtext="TAIL BLAZERS" payee="11" category="136"/>
+  <asg key="12" name="Marshalls" exact="0" field="1" searchtext="MARSHALLS" payee="12" category="118"/>
+  <asg key="13" name="Subway" exact="0" field="1" searchtext="SUBWAY" payee="13" category="127"/>
+  <asg key="14" name="Tim Hortons" exact="0" field="1" searchtext="TIM HORTONS" payee="14" category="127"/>
+  <asg key="15" name="Hairy Tales" exact="0" field="1" searchtext="HAIRY TALES" payee="15" category="139"/>
+  <asg key="16" name="Wal-Mart" exact="0" field="1" searchtext="WAL-MART" payee="16" category="128"/>
+  <asg key="17" name="Sobeys" exact="0" field="1" searchtext="SOBEYS" payee="17" category="128"/>
+  <asg key="18" name="Petro-Canada" exact="0" field="1" searchtext="PETRO-CANADA" payee="18" category="123"/>
+  <asg key="19" name="Cineplex Junxion" exact="0" field="1" searchtext="CINEPLEX" payee="19" category="134"/>
+  <asg key="20" name="Petsmart Inc." exact="0" field="1" searchtext="PETSMART" payee="20" category="136"/>
+  <asg key="21" name="Osmows" exact="0" field="1" searchtext="OSMOWS" payee="21" category="127"/>
+  <asg key="22" name="Pet Valu" exact="0" field="1" searchtext="PET VALU" payee="22" category="136"/>
+  <asg key="23" name="Shell C02197" exact="0" field="1" searchtext="SHELL " payee="23" category="123"/>
+  <asg key="24" name="Purchase Interest" exact="0" field="1" searchtext="PURCHASE INTEREST" payee="24" category="7"/>
+  <asg key="25" name="Dollarama" exact="0" field="1" searchtext="DOLLARAMA" payee="25" category="131"/>
+  <asg key="26" name="Pizza Pizza" exact="0" field="1" searchtext="PIZZA PIZZA" payee="26" category="127"/>
+  <asg key="27" name="Jeff'S Nf Etobicoke" exact="0" field="1" searchtext="JEFF'S NF" payee="27" category="128"/>
+  <asg key="28" name="Petsmart Inc." exact="0" field="1" searchtext="PETSMART" payee="20" category="136"/>
+  <asg key="29" name="Parksmart Inc." exact="0" field="1" searchtext="PARKSMART" payee="28" category="125"/>
+  <asg key="30" name="Petro-Canada" exact="0" field="1" searchtext="PETRO-CANADA" payee="18" category="123"/>
+  <asg key="31" name="Bike Share Toronto Par" exact="0" field="1" searchtext="BIKE SHARE" payee="29" category="122"/>
+  <asg key="32" name="Ikea Etobicoke" exact="0" field="1" searchtext="IKEA " payee="30" category="56"/>
+  <asg key="33" name="Wavey Ceviches" exact="0" field="1" searchtext="WAVEY CEVICHES" payee="31" category="126"/>
+  <asg key="34" name="Costco Wholesale W162" exact="0" field="1" searchtext="COSTCO WHOLESALE" payee="32" category="128"/>
+  <asg key="35" name="Interest Reversal" exact="0" field="1" searchtext="INTEREST REVERSAL" payee="33" category="7"/>
+  <asg key="36" name="Esso Circle K" exact="0" field="1" searchtext="ESSO CIRCLE K" payee="34" category="123"/>
+  <asg key="37" name="Petro-Canada" exact="0" field="1" searchtext="PETRO-CANADA" payee="18" category="123"/>
+  <asg key="38" name="Winners" exact="0" field="1" searchtext="WINNERS" payee="35" category="118"/>
+  <asg key="39" name="Cosimo'S No Frills" exact="0" field="1" searchtext="COSIMO'S NO FRILLS" payee="36" category="128"/>
+
+  <!-- FinancialRecord category keys used above:
+       7: Bank Charges > Service charge
+       28: Credit Card Payments/Transfers
+       56: Household > Furnishing
+       113: Hobbies/Leisure > Sports Leagues
+       118: Personal Care > Clothing
+       122: Transportation > Public Transit
+       123: Transportation > Gasoline
+       125: Transportation > Parking
+       126: Food > Dining Out
+       127: Food > Fast Food
+       128: Food > Groceries
+       131: Household > NeededItems
+       134: Hobbies/Leisure > Entertainment
+       136: Cici > Food
+       139: Cici > Misc
+  -->
+
+</homebank>
