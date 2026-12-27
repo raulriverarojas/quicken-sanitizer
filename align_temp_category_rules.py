@@ -22,6 +22,7 @@ from category_rules_data import (
     load_financial_record_categories,
     match_category,
 )
+from homebank_xhb_io import HOMEBANK_FILE_VERSION
 from ofx_merchants import detect_format, unique_merchants
 
 ROOT = Path(__file__).resolve().parent
@@ -44,7 +45,7 @@ def build_xhb(
 ) -> str:
     lines = [
         '<?xml version="1.0"?>',
-        '<homebank v="5.8.6">',
+        f'<homebank v="{HOMEBANK_FILE_VERSION}">',
         "",
         "  <properties>",
         '    <prop key="account.base" name="Default currency">CAD</prop>',

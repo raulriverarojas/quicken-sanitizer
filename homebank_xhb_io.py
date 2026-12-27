@@ -13,6 +13,10 @@ import html
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+# XHB *file format* version written in <homebank v="...">. This is not the
+# HomeBank application version (e.g. 5.8.6), which is a separate number.
+HOMEBANK_FILE_VERSION = "1.5"
+
 V15_FORBIDDEN_ASG_ATTRS = frozenset({"searchtext", "field", "exact", "patt"})
 
 # Section order for direct children of <homebank> (pay after asg, before ope)

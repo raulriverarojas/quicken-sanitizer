@@ -85,27 +85,51 @@ def rule_label(elem: ET.Element) -> str:
     return unescape_name(elem.attrib.get("name", rule_pattern(elem)))
 
 
-def collect_existing_patterns(master_root: ET.Element) -> list[str]:
-    patterns: list[str] = []
+def rule_category(elem: ET.Element) -> int | None:
+    raw = elem.attrib.get("category")
+    return int(raw) if raw else None
+
+
+def collect_existing_patterns(master_root: ET.Element) -> list[tuple[str, int | None]]:
+    """Existing master rules as (UPPERCASE pattern, category key)."""
+    patterns: list[tuple[str, int | None]] = []
     for asg in master_root.iter("asg"):
         pat = rule_pattern(asg).upper().strip()
         if pat:
-            patterns.append(pat)
+            patterns.append((pat, rule_category(asg)))
     return patterns
 
 
-def is_duplicate_rule(pattern: str, existing: list[str]) -> tuple[bool, str | None]:
-    """Return (is_duplicate, reason)."""
+def is_duplicate_rule(
+    pattern: str,
+    category: int | None,
+    existing: list[tuple[str, int | None]],
+) -> tuple[bool, str | None, int | None]:
+    """
+    Return (is_duplicate, reason, conflicting_category).
+
+    A new rule is redundant when an existing rule's pattern is a substring of the
+    new pattern: every memo the new rule would match is already matched by the
+    existing (broader or equal) rule, which sits earlier in the rule order.
+    The reverse case (new rule is broader than an existing one) is NOT a
+    duplicate: the new rule catches memos the existing rule misses.
+
+    conflicting_category is set when the covering rule assigns a different
+    category, i.e. skipping silently would lose the categorization you wanted.
+    """
     upper = pattern.upper().strip()
     if not upper:
-        return True, "empty pattern"
-    for ex in existing:
+        return True, "empty pattern", None
+    for ex, ex_cat in existing:
         if upper == ex:
-            return True, f"exact match with existing rule {ex!r}"
-        # Existing master rule already covers this memo substring
-        if len(upper) >= 4 and upper in ex:
-            return True, f"pattern already covered by {ex!r}"
-    return False, None
+            reason = f"exact match with existing rule {ex!r}"
+        elif ex in upper:
+            reason = f"already covered by broader existing rule {ex!r}"
+        else:
+            continue
+        conflict = ex_cat if (ex_cat is not None and ex_cat != category) else None
+        return True, reason, conflict
+    return False, None, None
 
 
 def temp_asg_to_master_elem(
@@ -215,27 +239,35 @@ def merge(
     next_asg_key = max_key(master_root, "asg") + 1
     next_pos = max((int(a.attrib.get("pos", "0")) for a in master_root.iter("asg")), default=0) + 1
 
+    # Payees are added lazily: only when a rule that references them is added,
+    # so rules skipped as duplicates don't leave orphan payees behind.
+    temp_pay_by_key = {int(p.attrib["key"]): p.attrib["name"] for p in temp_root.iter("pay")}
     payees_added = 0
-    for pay in temp_root.iter("pay"):
-        tkey = int(pay.attrib["key"])
-        name = pay.attrib["name"]
+
+    def ensure_payee(tkey: int) -> int | None:
+        """Return the master key for temp payee tkey, adding it if needed."""
+        nonlocal next_pay_key, payees_added
+        if tkey in temp_pay_key_to_master:
+            return temp_pay_key_to_master[tkey]
+        name = temp_pay_by_key.get(tkey)
+        if name is None:
+            return None
         norm = normalize_name(name)
         if norm in master_pay_by_name:
             temp_pay_key_to_master[tkey] = master_pay_by_name[norm]
-            continue
-        if dry_run:
-            print(f"  [pay] would add: {unescape_name(name)}")
-            temp_pay_key_to_master[tkey] = next_pay_key
-            next_pay_key += 1
-            payees_added += 1
-            continue
-        elem = ET.Element("pay", {"key": str(next_pay_key), "name": name})
-        master_pay_by_name[norm] = next_pay_key
-        temp_pay_key_to_master[tkey] = next_pay_key
-        master_root.insert(find_insert_index(master_root, "ope"), elem)
-        print(f"  [pay] added key={next_pay_key}: {unescape_name(name)}")
+            return temp_pay_key_to_master[tkey]
+        key = next_pay_key
         next_pay_key += 1
         payees_added += 1
+        master_pay_by_name[norm] = key
+        temp_pay_key_to_master[tkey] = key
+        if dry_run:
+            print(f"  [pay] would add: {unescape_name(name)}")
+        else:
+            elem = ET.Element("pay", {"key": str(key), "name": name})
+            master_root.insert(find_insert_index(master_root, "ope"), elem)
+            print(f"  [pay] added key={key}: {unescape_name(name)}")
+        return key
 
     temp_cats = load_categories(temp_root)
     temp_cat_key_to_master: dict[int, int] = {}
@@ -285,18 +317,24 @@ def merge(
     rules_added = 0
     rules_skipped = 0
 
+    temp_pay_names = {
+        int(p.attrib["key"]): unescape_name(p.attrib["name"]) for p in temp_root.iter("pay")
+    }
+
+    def describe_category(temp_key: int, master_key: int) -> str:
+        if temp_key in temp_cats:
+            return category_path(temp_key, temp_cats)
+        return category_path(master_key, master_cats) or f"key {master_key}"
+
     for temp_asg in temp_root.iter("asg"):
         pattern = rule_pattern(temp_asg)
-        dup, reason = is_duplicate_rule(pattern, existing_patterns)
-        if dup:
-            rules_skipped += 1
-            if verbose:
-                print(f"  [skip] {rule_label(temp_asg)}: {reason}")
-            continue
+        label = rule_label(temp_asg)
 
         cat_raw = temp_asg.attrib.get("category")
         if not cat_raw:
             rules_skipped += 1
+            if verbose:
+                print(f"  [skip] {label}: no category")
             continue
         temp_cat = int(cat_raw)
         if temp_cat in temp_cat_key_to_master:
@@ -308,20 +346,43 @@ def merge(
             rules_skipped += 1
             continue
 
+        dup, reason, conflict_cat = is_duplicate_rule(pattern, master_cat, existing_patterns)
+        if dup:
+            rules_skipped += 1
+            if conflict_cat is not None:
+                print(
+                    f"  warning: skip {pattern!r} ({describe_category(temp_cat, master_cat)}) — "
+                    f"{reason}, which assigns {category_path(conflict_cat, master_cats) or conflict_cat!r} instead. "
+                    "Add it by hand in HomeBank and move it above the broader rule if you "
+                    "want the more specific category.",
+                    file=sys.stderr,
+                )
+            elif verbose:
+                print(f"  [skip] {label}: {reason}")
+            continue
+
         master_pay: int | None = None
         payee_raw = temp_asg.attrib.get("payee")
         if payee_raw:
             tpay = int(payee_raw)
-            master_pay = temp_pay_key_to_master.get(tpay)
+            master_pay = ensure_payee(tpay)
             if master_pay is None:
                 print(f"  warning: skip {pattern!r} — unknown payee {tpay}", file=sys.stderr)
                 rules_skipped += 1
                 continue
 
-        label = rule_label(temp_asg)
+        flags = "260" if temp_asg.attrib.get("patt") == "1" else "14"
+        match_kind = "regex" if flags == "260" else "memo contains"
+        detail = (
+            f"{match_kind} {pattern!r} → category={describe_category(temp_cat, master_cat)!r}"
+        )
+        if payee_raw:
+            detail += f" payee={temp_pay_names.get(int(payee_raw), master_pay)!r}"
+        detail += f" (flags={flags})"
+
         if dry_run:
-            print(f"  [asg] would add: {label}  searchtext={pattern!r}  field=1")
-            existing_patterns.append(pattern.upper().strip())
+            print(f"  [asg] would add: {detail}")
+            existing_patterns.append((pattern.upper().strip(), master_cat))
             next_asg_key += 1
             next_pos += 1
             rules_added += 1
@@ -331,8 +392,8 @@ def merge(
             temp_asg, next_asg_key, next_pos, master_pay, master_cat
         )
         master_root.insert(find_insert_index(master_root, "ope"), elem)
-        print(f"  [asg] added key={next_asg_key}: {label}")
-        existing_patterns.append(pattern.upper().strip())
+        print(f"  [asg] added key={next_asg_key}: {detail}")
+        existing_patterns.append((pattern.upper().strip(), master_cat))
         next_asg_key += 1
         next_pos += 1
         rules_added += 1

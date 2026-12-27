@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import re
 from pathlib import Path
 
@@ -29,7 +30,8 @@ def parse_merchant_names(path: Path, fmt: str = "auto") -> list[str]:
     detect_format(path, fmt)
     text = path.read_text(encoding="utf-8", errors="replace")
     names = re.findall(r"<NAME>([^<\r\n]+)", text, flags=re.IGNORECASE)
-    return [n.strip() for n in names if n.strip()]
+    # OFX escapes & as &amp; — decode so payees/patterns use the real characters.
+    return [html.unescape(n).strip() for n in names if n.strip()]
 
 
 def unique_merchants(path: Path, fmt: str = "auto") -> list[str]:
