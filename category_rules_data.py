@@ -222,6 +222,17 @@ SEARCHTEXT_TO_CATEGORY: list[tuple[str, int, str]] = [
     ("PAYPAL *JCPINEDA", 134, "Entertainment"),
     ("BIGCOUNTRYR", 136, "Cici/Food"),
     ("Stripe", 73, "Miscellaneous"),
+    # ---- Added 2026-12-26 from uncategorized transactions in FinancialRecord.xhb ----
+    ("DICEY BUSINESS", 134, "Entertainment"),
+    ("COLUMBUS TORONTO", 129, "Snack"),
+    ("CONVENIENCE 4 U", 128, "Groceries"),
+    ("POUTINE SUPREM", 127, "Fast Food"),
+    ("ANNUAL CARD FEE", 7, "Service charge"),  # also matches ANNUAL CARD FEE REBATE
+    ("CANADA GST", 91, "Taxes"),
+    ("FAMOUS PLAYER", 130, "Movies"),
+    ("AMZ N MKTP", 131, "NeededItems"),  # BMO chequing spelling of Amazon
+    ("JUST LIKE HOME COIN", 57, "House Cleaning"),
+    ("SONIC UNYON", 134, "Entertainment"),
 ]
 
 
@@ -313,6 +324,13 @@ PAYEE_NAMES: dict[str, str] = {
     "DIGITALOCEAN": "DigitalOcean",
     "VPN*": "VPN",
     "PRAGMATIC STUDIO": "The Pragmatic Studio",
+    "AMZ N MKTP": "Amazon",
+    "ANNUAL CARD FEE": "Card Fees",
+    "CANADA GST": "GST/HST Credit",
+    "FAMOUS PLAYER": "Famous Players",
+    "POUTINE SUPREM": "The Poutine Supreme",
+    "JUST LIKE HOME COIN": "Just Like Home Coin Laundry",
+    "SONIC UNYON": "Sonic Unyon Records",
 }
 
 
