@@ -9,6 +9,8 @@ Examples:
   python3 align_temp_category_rules.py --source cibc-lifetime_redacted.qfx --format qfx
   python3 align_temp_category_rules.py --source bmo-quickbooks_redacted.qbo --format qbo
   python3 align_temp_category_rules.py --source cibc-lifetime_redacted.qfx  # format from extension
+  python3 align_temp_category_rules.py --source FinancialRecord.xhb --skip-unmapped
+      # rules for transactions already in HomeBank that have no category
 """
 
 from __future__ import annotations
@@ -93,13 +95,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--source",
         type=Path,
         required=True,
-        help="OFX export file (.qfx or .qbo)",
+        help="OFX export (.qfx / .qbo) or HomeBank file (.xhb)",
     )
     parser.add_argument(
         "--format",
-        choices=("auto", "qfx", "qbo"),
+        choices=("auto", "qfx", "qbo", "xhb"),
         default="auto",
-        help="OFX variant (default: auto from file extension)",
+        help="Source type (default: auto from file extension). xhb = memos of "
+        "uncategorized transactions in a HomeBank file",
     )
     parser.add_argument(
         "--master",
@@ -112,6 +115,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=DEFAULT_OUTPUT,
         help=f"Output temp rules file (default: {DEFAULT_OUTPUT.name})",
+    )
+    parser.add_argument(
+        "--skip-unmapped",
+        action="store_true",
+        help="List merchants with no mapping but still write rules for the rest "
+        "(default: stop so you can add mappings)",
     )
     return parser.parse_args(argv)
 
@@ -141,7 +150,13 @@ def main(argv: list[str] | None = None) -> None:
         print("Unmapped merchants (add to SEARCHTEXT_TO_CATEGORY in category_rules_data.py):", file=sys.stderr)
         for m in unmapped:
             print(f"  {m!r}", file=sys.stderr)
-        raise SystemExit(f"{len(unmapped)} merchant(s) have no category mapping")
+        if not args.skip_unmapped:
+            raise SystemExit(f"{len(unmapped)} merchant(s) have no category mapping")
+        print(f"  --skip-unmapped: no rules for these {len(unmapped)}", file=sys.stderr)
+        skipped = set(unmapped)
+        merchants = [m for m in merchants if m not in skipped]
+        if not merchants:
+            raise SystemExit("No mapped merchants left; nothing to write")
 
     payees, rules = generate_payees_and_rules(merchants, fr_cats)
     content = build_xhb(fr_cats, payees, rules)

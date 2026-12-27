@@ -64,8 +64,9 @@ run on import.
 | Script | What it does |
 |---|---|
 | `quicken_sanitizer.py` | Masks account IDs, check/reference numbers and contact details in a `.qfx` or `.qbo` file |
-| `align_temp_category_rules.py` | Builds `temp-category-rules.xhb` (payees and rules) from an export's merchant names |
+| `align_temp_category_rules.py` | Builds `temp-category-rules.xhb` (payees and rules) from an export's merchant names, or from the memos of uncategorized transactions in a HomeBank file |
 | `merge_new_category_rules_into_master.py` | Merges the staging file into `FinancialRecord.xhb`. Also has `--repair` |
+| `set_transaction_category.py` | Sets a category directly on specific transactions (one-offs such as e-transfers) without creating a rule |
 | `fix_homebank_xhb.py` | Repairs an `.xhb` so HomeBank v1.5 will open it (rule format, section order) |
 | `find_redundant_categories.py` | Lists categories no transaction uses, and can write a copy without them |
 | `category_rules_data.py` | **You edit this file.** It holds the merchant-pattern → category table (`SEARCHTEXT_TO_CATEGORY`) and payee name overrides (`PAYEE_NAMES`) |
@@ -74,6 +75,7 @@ run on import.
 ## Guides
 
 - [Step-by-step workflow](docs/workflow.md): processing a new bank export from start to finish
+- [Categorizing existing transactions](docs/workflow.md#categorizing-transactions-already-in-homebank): cleaning up uncategorized transactions already in HomeBank
 - [Adding merchant mappings](docs/merchant-mappings.md): teaching the tool new merchants and setting payee names
 - [File formats](docs/file-formats.md): the input and output files, field by field
 - [Maintenance](docs/maintenance.md): repairing a file HomeBank won't open, and cleaning up unused categories

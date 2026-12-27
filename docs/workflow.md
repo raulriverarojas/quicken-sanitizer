@@ -46,8 +46,9 @@ Options:
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--source` | (required) | The `.qfx` / `.qbo` export |
-| `--format` | `auto` | `qfx`, `qbo`, or `auto` (taken from the extension) |
+| `--source` | (required) | The `.qfx` / `.qbo` export, or a `.xhb` (see [Categorizing transactions already in HomeBank](#categorizing-transactions-already-in-homebank)) |
+| `--format` | `auto` | `qfx`, `qbo`, `xhb`, or `auto` (taken from the extension) |
+| `--skip-unmapped` | off | List unmapped merchants but still write rules for the mapped ones |
 | `--master` | `FinancialRecord.xhb` | Where category keys are checked |
 | `--output` | `temp-category-rules.xhb` | Staging file to write (overwritten) |
 
@@ -146,6 +147,48 @@ HomeBank only fills in payee and category when **both are empty** on a
 transaction. Rules set the payee as well as the category, but only on
 transactions they categorize. Older transactions that already have a category
 keep an empty payee unless you clear the category and run the rules again.
+
+## Categorizing transactions already in HomeBank
+
+The scripts never import transactions themselves; HomeBank does that. So
+transactions imported before their rules existed stay uncategorized. To clean
+them up, use your HomeBank file as the source:
+
+```bash
+# 1. Rules for every uncategorized memo the mapping table knows.
+#    --skip-unmapped lists the unknown memos but still writes rules for the rest.
+python3 align_temp_category_rules.py --source FinancialRecord.xhb --skip-unmapped
+
+# 2. Add mappings for the unknown memos that recur (see merchant-mappings.md),
+#    re-run step 1, then merge as usual.
+python3 merge_new_category_rules_into_master.py --dry-run --verbose
+python3 merge_new_category_rules_into_master.py
+
+# 3. One-offs with unique memos (e-transfers, bill payments): set them directly.
+python3 set_transaction_category.py --contains "INTERAC ETRNSFR" \
+    --category "Hobbies/Leisure > Sports Leagues" --dry-run
+python3 set_transaction_category.py --contains "INTERAC ETRNSFR" \
+    --category "Hobbies/Leisure > Sports Leagues"
+```
+
+4. Open the file in HomeBank and run **Auto. Assignments**. It fills in the
+   payee and category on every transaction whose payee and category are both
+   still empty.
+
+How the xhb source works:
+
+- It reads the memo (`wording`) of transactions with **no category**.
+- It skips transfers between your own accounts, because they don't need a
+  category.
+
+How `set_transaction_category.py` works:
+
+- `--contains` can be repeated, and every value must appear in the memo.
+- `--date YYYY-MM-DD` narrows the match to a single day.
+- `--category` takes a key (`113`) or a full path (`Hobbies/Leisure > Sports Leagues`).
+- It only changes uncategorized transactions unless you pass
+  `--include-categorized`.
+- It saves `FinancialRecord.xhb.pre-categorize.bak` before writing.
 
 ## Undoing a merge
 
