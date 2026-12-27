@@ -82,7 +82,7 @@ SEARCHTEXT_TO_CATEGORY: list[tuple[str, int, str]] = [
     ("CINNABON", 127, "Fast Food"),
     ("PIZZA PIZZA", 127, "Fast Food"),
     ("OSMOWS", 127, "Fast Food"),
-    ("SAN FRANCESCO", 128, "Dining Out"),
+    ("SAN FRANCESCO", 126, "Dining Out"),
     # Dining
     ("THAI BARN", 126, "Dining Out"),
     ("MOMO DUMPLING", 126, "Dining Out"),
@@ -116,7 +116,204 @@ SEARCHTEXT_TO_CATEGORY: list[tuple[str, int, str]] = [
     ("CURSOR", 114, "AI"),
     ("SIMPLEAPPLY", 73, "Miscellaneous"),
     ("AMZN Mktp", 131, "NeededItems"),
+    # ---- Added 2026-12-26 from BMO credit card export (reviewed and confirmed) ----
+    # Bank / card
+    ("PAYMENT RECEIVED - THANK YOU", 28, "Credit Card Payments/Transfers"),
+    ("CASH ADVANCE FEE", 7, "Service charge"),
+    ("INTEREST ADVANCES", 7, "Service charge"),
+    ("Cashback/Remises", 59, "Income/Interest"),
+    # Groceries
+    ("FRESHCO", 128, "Groceries"),
+    ("ZEHRS", 128, "Groceries"),
+    ("FOOD BASICS", 128, "Groceries"),
+    ("AMERICA LATINA GROCERY", 128, "Groceries"),
+    ("BARB'S PRODUCE", 128, "Groceries"),
+    ("FRESH BOX MARKET", 128, "Groceries"),
+    ("SHANNON & RICHARD", 128, "Groceries"),  # NOFRILLS franchise
+    ("DRIVER'S MARKET", 128, "Groceries"),
+    ("GIANT TIGER", 131, "NeededItems"),
+    # Uber (UBEREATS before trip patterns)
+    ("UBEREATS", 126, "Dining Out"),
+    ("UBERTRIP", 121, "Uber"),
+    ("UBER *TRIP", 121, "Uber"),
+    # Dining out / fast food / snacks / drinks
+    ("REAL DEAL SPORTS BAR", 126, "Dining Out"),
+    ("MINHS", 126, "Dining Out"),
+    ("TONYS PIZZA", 126, "Dining Out"),
+    ("EQUATOR COFFEES", 126, "Dining Out"),
+    ("PHO HYUNH HIEP", 126, "Dining Out"),
+    ("II CASARO", 126, "Dining Out"),
+    ("COCHINITA", 126, "Dining Out"),
+    ("HINODEYA RAMEN", 126, "Dining Out"),
+    ("BENDICION DE DIOS", 126, "Dining Out"),
+    ("NIPPON CURRY", 126, "Dining Out"),
+    ("LARK CREEK GRILL", 126, "Dining Out"),
+    ("TASTE WITH ANDY", 126, "Dining Out"),
+    ("HEARTH T1", 126, "Dining Out"),  # airport restaurant
+    ("HELMAND KABAB", 126, "Dining Out"),
+    ("LUCKY BELLY", 126, "Dining Out"),
+    ("BIG TROUBLE", 126, "Dining Out"),
+    ("BUKA MARANGA", 126, "Dining Out"),
+    ("EGGCETRA", 126, "Dining Out"),
+    ("WENDY'S", 127, "Fast Food"),
+    ("BOUCHARD'S POUTINERY", 127, "Fast Food"),
+    ("SHAH'S HALAL", 127, "Fast Food"),
+    ("7 ELEVEN", 129, "Snack"),
+    ("7-ELEVEN", 129, "Snack"),
+    ("GET WELL", 119, "Drinks"),
+    # Transport
+    ("CLIPPER TRANSIT", 122, "Public Transit"),
+    ("SFMTA", 122, "Public Transit"),
+    ("VEO* CHARGE", 122, "Public Transit"),
+    ("THE CITY OF GUELPH - T", 122, "Public Transit"),
+    ("P-HUB*", 113, "Sports Leagues"),
+    ("CAMPUS PARKING", 125, "Parking"),
+    ("SPEEDWAY", 123, "Gasoline"),
+    ("TURTLE GAS", 123, "Gasoline"),
+    ("MASTER MECHANIC", 124, "Automobile Maintenance"),
+    ("VALET CAR WASH", 124, "Automobile Maintenance"),
+    ("FORTNINE", 51, "Sporting Goods"),
+    # Travel & outings
+    ("EXPEDIA", 104, "Travel"),
+    ("ALOSIM", 104, "Travel"),
+    ("ALCATRAZ", 134, "Entertainment"),
+    ("MUIR WOODS", 134, "Entertainment"),
+    ("GOLDEN STATE WARRI", 50, "Sporting Events"),
+    ("TICKETMASTER", 134, "Entertainment"),
+    ("GALAXY CINEMAS", 130, "Movies"),
+    # Bills, services, subscriptions
+    ("PUBLIC MOBILE", 10, "Cell Phone"),
+    ("ANTHROPIC", 114, "AI"),
+    ("DIGITALOCEAN", 20, "On-line/Internet Service"),
+    ("CLOUDFLARE", 20, "On-line/Internet Service"),
+    ("POSTEO", 116, "Email"),
+    ("VPN*", 117, "VPN"),
+    ("PRAGMATIC STUDIO", 30, "Education"),
+    ("SQUARE ONE INSURANCE", 63, "Home-owner's/Renter's"),
+    # Health
+    ("MAGNOLIA DENTAL", 40, "Dental"),
+    ("REXALL", 44, "Prescriptions"),
+    ("NEW INSIGHTS COUNSELLI", 39, "Health-care"),
+    ("SHIFT CONCUSSION", 39, "Health-care"),
+    ("GUELPH REHAB", 39, "Health-care"),
+    ("THADSHIKA PARTHIPAN", 39, "Health-care"),
+    # Pets
+    ("GLOBAL PET FOODS", 136, "Cici/Food"),
+    ("REN'S PETS", 136, "Cici/Food"),
+    ("RENS PETS", 136, "Cici/Food"),
+    ("Farm to Paw", 136, "Cici/Food"),
+    ("PETLINE INSURANCE", 137, "Cici/Insurance"),
+    # Shopping & home
+    ("THE HOME DEPOT", 54, "Home Improvement"),
+    ("BELGIAN NURSERY", 58, "Plants"),
+    ("DOLLAR TREE", 131, "NeededItems"),
+    ("BUCK OR TWO", 131, "NeededItems"),
+    ("STAPLES", 131, "NeededItems"),
+    ("MICHAELS", 37, "Gifts"),
+    ("BODY WORKS", 84, "Personal Care"),
+    ("MOUNTAINWAREHOUSE", 118, "Clothing"),
+    ("THE OUTFITTERS", 118, "Clothing"),
+    ("MISSION THRIFT", 118, "Clothing"),
+    ("MAGICSHINE", 51, "Sporting Goods"),  # bike lights
+    ("Fixed Gear", 51, "Sporting Goods"),  # bike shop
+    ("PERPETUAL MOTION", 51, "Sporting Goods"),
+    ("Etsy.com", 37, "Gifts"),
+    # Other
+    ("PAYPAL *JCPINEDA", 134, "Entertainment"),
+    ("BIGCOUNTRYR", 136, "Cici/Food"),
+    ("Stripe", 73, "Miscellaneous"),
 ]
+
+
+# Payee name overrides, keyed by the exact pattern in SEARCHTEXT_TO_CATEGORY.
+# Patterns not listed here get their payee name from the pattern itself
+# (see payee_name_for_pattern). Give several patterns the same name to share a payee.
+PAYEE_NAMES: dict[str, str] = {
+    # Bank / card (several patterns share one payee)
+    "PAYMENT THANK YOU": "Credit Card Payment",
+    "PAYMENT RECEIVED - THANK YOU": "Credit Card Payment",
+    "PURCHASE INTEREST": "Card Interest",
+    "INTEREST REVERSAL": "Card Interest",
+    "INTEREST ADVANCES": "Card Interest",
+    "TRSF FROM/DE ACCT": "Account Transfer",
+    "Cashback/Remises": "Cashback Rewards",
+    # Grocery chains and franchises
+    "IC* COSTCO BY INSTACAR": "Instacart",
+    "COSIMO'S NO FRILLS": "No Frills",
+    "JEFF'S NF": "No Frills",
+    "SHANNON & RICHARD": "No Frills",
+    "HELLOFRESH": "HelloFresh",
+    "CHEFS PLATE": "Chefs Plate",
+    "WALMART.CA": "Walmart",
+    "WAL-MART": "Walmart",
+    # Transport
+    "ESSO CIRCLE K": "Esso",
+    "ONROUTE": "ONroute",
+    "PRESTO AUTO": "Presto",
+    "PRESTO FARE": "Presto",
+    "BIKE SHARE": "Bike Share Toronto",
+    "UBERTRIP": "Uber",
+    "UBER *TRIP": "Uber",
+    "UBEREATS": "Uber Eats",
+    "SFMTA": "SFMTA Muni",
+    "VEO* CHARGE": "Veo",
+    "THE CITY OF GUELPH - T": "City of Guelph",
+    "FORTNINE": "FortNine",
+    # Bills, sports, outings
+    "TSCC 2957": "TSCC 2957",
+    "CITY OF MISSISSAUGA": "City of Mississauga",
+    "10TH PLANE": "10th Plane",
+    "FEVER* PURSUIT": "Pursuit (Fever)",
+    "MECP-AWENDA": "Awenda Provincial Park",
+    "MNR-FISH": "Ontario Fishing Licence",
+    "AZORES AIR": "Azores Airlines",
+    "GOLDEN STATE WARRI": "Golden State Warriors",
+    "PAYPAL *JCPINEDA": "PayPal (JCPINEDA)",
+    # Food & drink
+    "LCBO/": "LCBO",
+    "GREAT LAKES BREWER": "Great Lakes Brewery",
+    "MCDONALD": "McDonald's",
+    "WENDYS": "Wendy's",
+    "KELSEY": "Kelsey's",
+    "CHUCKS ROADHOUSE": "Chuck's Roadhouse",
+    "BMO FOOD": "BMO Food",
+    "BURGERLAB": "BurgerLab",
+    "7 ELEVEN": "7-Eleven",
+    "II CASARO": "Il Casaro",
+    "TONYS PIZZA": "Tony's Pizza Napoletana",
+    "BENDICION DE DIOS": "Bendicion de Dios",
+    "TASTE WITH ANDY": "Taste with Andy",
+    "HEARTH T1": "Hearth (Pearson T1)",
+    # Pets
+    "PETSMART": "PetSmart",
+    "MEADOWVALE ANIMAL": "Meadowvale Animal Hospital",
+    "GLEN ERIN ANIMAL": "Glen Erin Animal Hospital",
+    "RENS PETS": "Ren's Pets",
+    "BIGCOUNTRYR": "Big Country Raw",
+    # Health
+    "LIFELABS": "LifeLabs",
+    "NEW INSIGHTS COUNSELLI": "New Insights Counselling",
+    "SHIFT CONCUSSION": "Shift Concussion Management",
+    "GUELPH REHAB": "Guelph Rehab Centre",
+    # Shopping, home, services
+    "IKEA ": "IKEA",
+    "HOMESENSE": "HomeSense",
+    "MIMICO HM HDW": "Mimico Home Hardware",
+    "TEMU.COM": "Temu",
+    "FLORIST.CA": "Florist.ca",
+    "IFIXIT": "iFixit",
+    "SIMPLEAPPLY": "SimpleApply",
+    "AMZN Mktp": "Amazon",
+    "Etsy.com": "Etsy",
+    "BUCK OR TWO": "Buck or Two",
+    "BODY WORKS": "Bath & Body Works",
+    "MOUNTAINWAREHOUSE": "Mountain Warehouse",
+    "MISSION THRIFT": "Mission Thrift Store",
+    "ALOSIM": "aloSIM",
+    "DIGITALOCEAN": "DigitalOcean",
+    "VPN*": "VPN",
+    "PRAGMATIC STUDIO": "The Pragmatic Studio",
+}
 
 
 def load_financial_record_categories(path: Path) -> dict[int, str]:
@@ -144,18 +341,27 @@ def match_category(merchant: str, fr_cats: dict[int, str]) -> tuple[str, int, st
     raise ValueError(f"No FinancialRecord category mapping for merchant: {merchant!r}")
 
 
-def payee_display_name(merchant: str) -> str:
-    """Human-readable payee from OFX NAME."""
-    name = re.sub(r"\s+#\s*\d+.*$", "", merchant).strip()
-    name = re.sub(r"\s+\d{3,}.*$", "", name).strip()
-    return name.title() if name.isupper() or name.islower() else name
+def _smart_title(text: str) -> str:
+    """Title-case ALL CAPS / lowercase text; leave mixed case (eBay, AMZN Mktp) alone."""
+    if not (text.isupper() or text.islower()):
+        return text
+    titled = text.title()
+    # str.title() capitalizes after apostrophes ("Mcdonald'S"); undo that.
+    return re.sub(r"'([A-Z])\b", lambda m: "'" + m.group(1).lower(), titled)
 
 
-def rule_label_from_merchant(merchant: str, pattern: str) -> str:
-    display = payee_display_name(merchant)
-    if len(display) > 40:
-        return display[:37] + "..."
-    return display
+def payee_name_for_pattern(pattern: str) -> str:
+    """
+    Canonical payee name for a rule pattern.
+
+    One payee per pattern (not per raw merchant string), so every Costco Wholesale
+    store number maps to the same payee. Uses PAYEE_NAMES when the pattern has an
+    override, otherwise the pattern itself with stray punctuation trimmed and
+    title-cased.
+    """
+    if pattern in PAYEE_NAMES:
+        return PAYEE_NAMES[pattern]
+    return _smart_title(pattern.strip(" */-"))
 
 
 def generate_payees_and_rules(
@@ -164,22 +370,27 @@ def generate_payees_and_rules(
 ) -> tuple[list[tuple[int, str]], list[tuple[str, str, int, int]]]:
     """
     Build payee and rule lists from unique merchants.
+
+    One rule per matched pattern (merchants sharing a pattern share the rule) and
+    one payee per canonical payee name (patterns may share a payee via PAYEE_NAMES).
     Returns (payees, rules) where rules are (label, searchtext, payee_key, category_key).
     """
     payees: list[tuple[int, str]] = []
     payee_by_norm: dict[str, int] = {}
     rules: list[tuple[str, str, int, int]] = []
+    seen_patterns: set[str] = set()
 
     for merchant in merchants:
         pattern, cat_key, _path = match_category(merchant, fr_cats)
-        payee_name = payee_display_name(merchant)
+        if pattern in seen_patterns:
+            continue
+        seen_patterns.add(pattern)
+        payee_name = payee_name_for_pattern(pattern)
         norm = payee_name.casefold()
         if norm not in payee_by_norm:
             key = len(payees) + 1
             payees.append((key, payee_name))
             payee_by_norm[norm] = key
-        payee_key = payee_by_norm[norm]
-        label = rule_label_from_merchant(merchant, pattern)
-        rules.append((label, pattern, payee_key, cat_key))
+        rules.append((payee_name, pattern, payee_by_norm[norm], cat_key))
 
     return payees, rules

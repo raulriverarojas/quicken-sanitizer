@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<homebank v="5.8.6">
+<homebank v="1.5">
 
   <properties>
     <prop key="account.base" name="Default currency">CAD</prop>
@@ -7,99 +7,286 @@
 
   <!-- Payees for import auto-assignment rules -->
   <!-- Categories: defined only in FinancialRecord.xhb (source of truth) -->
-  <pay key="1" name="Veg Etobicoke"/>
-  <pay key="2" name="Costco Wholesale W531"/>
-  <pay key="3" name="Costco Gas W524"/>
-  <pay key="4" name="Payment Thank You/Paiemen"/>
-  <pay key="5" name="Glen Erin Animal Hospi"/>
-  <pay key="6" name="Fresh Prep Foods"/>
-  <pay key="7" name="Costco Wholesale W524"/>
-  <pay key="8" name="Javelin* Volleyball"/>
-  <pay key="9" name="Cycle Toronto"/>
-  <pay key="10" name="Hellofresh"/>
-  <pay key="11" name="Tail Blazers Etobicoke"/>
-  <pay key="12" name="Marshalls"/>
-  <pay key="13" name="Subway"/>
-  <pay key="14" name="Tim Hortons"/>
-  <pay key="15" name="Hairy Tales"/>
-  <pay key="16" name="Wal-Mart"/>
-  <pay key="17" name="Sobeys"/>
+  <pay key="1" name="Instacart"/>
+  <pay key="2" name="Dollar Tree"/>
+  <pay key="3" name="Pet Valu"/>
+  <pay key="4" name="P-Hub"/>
+  <pay key="5" name="Michaels"/>
+  <pay key="6" name="City of Guelph"/>
+  <pay key="7" name="Dollarama"/>
+  <pay key="8" name="Freshco"/>
+  <pay key="9" name="PetSmart"/>
+  <pay key="10" name="Real Deal Sports Bar"/>
+  <pay key="11" name="Magnolia Dental"/>
+  <pay key="12" name="Thadshika Parthipan"/>
+  <pay key="13" name="Lyft"/>
+  <pay key="14" name="New Insights Counselling"/>
+  <pay key="15" name="Belgian Nursery"/>
+  <pay key="16" name="Public Mobile"/>
+  <pay key="17" name="7-Eleven"/>
   <pay key="18" name="Petro-Canada"/>
-  <pay key="19" name="Cineplex Junxion"/>
-  <pay key="20" name="Petsmart Inc."/>
-  <pay key="21" name="Osmows"/>
-  <pay key="22" name="Pet Valu"/>
-  <pay key="23" name="Shell C02197"/>
-  <pay key="24" name="Purchase Interest"/>
-  <pay key="25" name="Dollarama"/>
-  <pay key="26" name="Pizza Pizza"/>
-  <pay key="27" name="Jeff'S Nf Etobicoke"/>
-  <pay key="28" name="Parksmart Inc."/>
-  <pay key="29" name="Bike Share Toronto Par"/>
-  <pay key="30" name="Ikea Etobicoke"/>
-  <pay key="31" name="Wavey Ceviches"/>
-  <pay key="32" name="Costco Wholesale W162"/>
-  <pay key="33" name="Interest Reversal"/>
-  <pay key="34" name="Esso Circle K"/>
-  <pay key="35" name="Winners"/>
-  <pay key="36" name="Cosimo'S No Frills"/>
+  <pay key="19" name="Mountain Warehouse"/>
+  <pay key="20" name="Magicshine"/>
+  <pay key="21" name="Anthropic"/>
+  <pay key="22" name="Minhs"/>
+  <pay key="23" name="Walmart"/>
+  <pay key="24" name="Credit Card Payment"/>
+  <pay key="25" name="Zehrs"/>
+  <pay key="26" name="Buck or Two"/>
+  <pay key="27" name="Marshalls"/>
+  <pay key="28" name="McDonald's"/>
+  <pay key="29" name="aloSIM"/>
+  <pay key="30" name="Wendy's"/>
+  <pay key="31" name="Hearth (Pearson T1)"/>
+  <pay key="32" name="Speedway"/>
+  <pay key="33" name="Tony's Pizza Napoletana"/>
+  <pay key="34" name="Equator Coffees"/>
+  <pay key="35" name="Clipper Transit"/>
+  <pay key="36" name="DigitalOcean"/>
+  <pay key="37" name="Alcatraz"/>
+  <pay key="38" name="Pho Hyunh Hiep"/>
+  <pay key="39" name="Petline Insurance"/>
+  <pay key="40" name="PayPal (JCPINEDA)"/>
+  <pay key="41" name="Cash Advance Fee"/>
+  <pay key="42" name="Golden State Warriors"/>
+  <pay key="43" name="Uber"/>
+  <pay key="44" name="Square One Insurance"/>
+  <pay key="45" name="Veo"/>
+  <pay key="46" name="Il Casaro"/>
+  <pay key="47" name="Cochinita"/>
+  <pay key="48" name="Hinodeya Ramen"/>
+  <pay key="49" name="Cloudflare"/>
+  <pay key="50" name="Bendicion de Dios"/>
+  <pay key="51" name="SFMTA Muni"/>
+  <pay key="52" name="Driver's Market"/>
+  <pay key="53" name="Nippon Curry"/>
+  <pay key="54" name="Muir Woods"/>
+  <pay key="55" name="Lark Creek Grill"/>
+  <pay key="56" name="Taste with Andy"/>
+  <pay key="57" name="The Pragmatic Studio"/>
+  <pay key="58" name="Campus Parking"/>
+  <pay key="59" name="Kelsey's"/>
+  <pay key="60" name="Posteo"/>
+  <pay key="61" name="Etsy"/>
+  <pay key="62" name="Farm to Paw"/>
+  <pay key="63" name="FortNine"/>
+  <pay key="64" name="Stripe"/>
+  <pay key="65" name="Card Interest"/>
+  <pay key="66" name="Shift Concussion Management"/>
+  <pay key="67" name="Tim Hortons"/>
+  <pay key="68" name="The Home Depot"/>
+  <pay key="69" name="Chewy"/>
+  <pay key="70" name="Big Country Raw"/>
+  <pay key="71" name="Uber Eats"/>
+  <pay key="72" name="Global Pet Foods"/>
+  <pay key="73" name="No Frills"/>
+  <pay key="74" name="Giant Tiger"/>
+  <pay key="75" name="Bath &amp; Body Works"/>
+  <pay key="76" name="Perpetual Motion"/>
+  <pay key="77" name="Helmand Kabab"/>
+  <pay key="78" name="Account Transfer"/>
+  <pay key="79" name="Staples"/>
+  <pay key="80" name="Canadian Tire"/>
+  <pay key="81" name="Rexall"/>
+  <pay key="82" name="America Latina Grocery"/>
+  <pay key="83" name="LCBO"/>
+  <pay key="84" name="Stacked Pancake"/>
+  <pay key="85" name="Ren's Pets"/>
+  <pay key="86" name="Master Mechanic"/>
+  <pay key="87" name="Cashback Rewards"/>
+  <pay key="88" name="Expedia"/>
+  <pay key="89" name="Food Basics"/>
+  <pay key="90" name="Cursor"/>
+  <pay key="91" name="Metro"/>
+  <pay key="92" name="Fixed Gear"/>
+  <pay key="93" name="Bouchard's Poutinery"/>
+  <pay key="94" name="Ticketmaster"/>
+  <pay key="95" name="Mission Thrift Store"/>
+  <pay key="96" name="Glen Erin Animal Hospital"/>
+  <pay key="97" name="Shah's Halal"/>
+  <pay key="98" name="The Outfitters"/>
+  <pay key="99" name="Subway"/>
+  <pay key="100" name="Wok030"/>
+  <pay key="101" name="Turtle Gas"/>
+  <pay key="102" name="Barb's Produce"/>
+  <pay key="103" name="Lucky Belly"/>
+  <pay key="104" name="Valet Car Wash"/>
+  <pay key="105" name="eBay"/>
+  <pay key="106" name="Big Trouble"/>
+  <pay key="107" name="Get Well"/>
+  <pay key="108" name="VPN"/>
+  <pay key="109" name="Costco Wholesale"/>
+  <pay key="110" name="Chuck's Roadhouse"/>
+  <pay key="111" name="Buka Maranga"/>
+  <pay key="112" name="Galaxy Cinemas"/>
+  <pay key="113" name="Guelph Rehab Centre"/>
+  <pay key="114" name="Fresh Box Market"/>
+  <pay key="115" name="Eggcetra"/>
+  <pay key="116" name="Winners"/>
 
   <!-- Auto-assignment rules (field 1 = memo/wording) -->
-  <asg key="1" name="Veg Etobicoke" exact="0" field="1" searchtext="VEG ETOBICOKE" payee="1" category="126"/>
-  <asg key="2" name="Costco Wholesale W531" exact="0" field="1" searchtext="COSTCO WHOLESALE" payee="2" category="128"/>
-  <asg key="3" name="Costco Gas W524" exact="0" field="1" searchtext="COSTCO GAS" payee="3" category="123"/>
-  <asg key="4" name="Payment Thank You/Paiemen" exact="0" field="1" searchtext="PAYMENT THANK YOU" payee="4" category="28"/>
-  <asg key="5" name="Glen Erin Animal Hospi" exact="0" field="1" searchtext="GLEN ERIN ANIMAL" payee="5" category="139"/>
-  <asg key="6" name="Fresh Prep Foods" exact="0" field="1" searchtext="FRESH PREP" payee="6" category="128"/>
-  <asg key="7" name="Costco Wholesale W524" exact="0" field="1" searchtext="COSTCO WHOLESALE" payee="7" category="128"/>
-  <asg key="8" name="Javelin* Volleyball" exact="0" field="1" searchtext="JAVELIN" payee="8" category="113"/>
-  <asg key="9" name="Cycle Toronto" exact="0" field="1" searchtext="CYCLE TORONTO" payee="9" category="113"/>
-  <asg key="10" name="Hellofresh" exact="0" field="1" searchtext="HELLOFRESH" payee="10" category="128"/>
-  <asg key="11" name="Tail Blazers Etobicoke" exact="0" field="1" searchtext="TAIL BLAZERS" payee="11" category="136"/>
-  <asg key="12" name="Marshalls" exact="0" field="1" searchtext="MARSHALLS" payee="12" category="118"/>
-  <asg key="13" name="Subway" exact="0" field="1" searchtext="SUBWAY" payee="13" category="127"/>
-  <asg key="14" name="Tim Hortons" exact="0" field="1" searchtext="TIM HORTONS" payee="14" category="127"/>
-  <asg key="15" name="Hairy Tales" exact="0" field="1" searchtext="HAIRY TALES" payee="15" category="139"/>
-  <asg key="16" name="Wal-Mart" exact="0" field="1" searchtext="WAL-MART" payee="16" category="128"/>
-  <asg key="17" name="Sobeys" exact="0" field="1" searchtext="SOBEYS" payee="17" category="128"/>
+  <asg key="1" name="Instacart" exact="0" field="1" searchtext="INSTACART" payee="1" category="128"/>
+  <asg key="2" name="Dollar Tree" exact="0" field="1" searchtext="DOLLAR TREE" payee="2" category="131"/>
+  <asg key="3" name="Pet Valu" exact="0" field="1" searchtext="PET VALU" payee="3" category="136"/>
+  <asg key="4" name="P-Hub" exact="0" field="1" searchtext="P-HUB*" payee="4" category="113"/>
+  <asg key="5" name="Michaels" exact="0" field="1" searchtext="MICHAELS" payee="5" category="37"/>
+  <asg key="6" name="City of Guelph" exact="0" field="1" searchtext="THE CITY OF GUELPH - T" payee="6" category="122"/>
+  <asg key="7" name="Dollarama" exact="0" field="1" searchtext="DOLLARAMA" payee="7" category="131"/>
+  <asg key="8" name="Freshco" exact="0" field="1" searchtext="FRESHCO" payee="8" category="128"/>
+  <asg key="9" name="PetSmart" exact="0" field="1" searchtext="PETSMART" payee="9" category="136"/>
+  <asg key="10" name="Real Deal Sports Bar" exact="0" field="1" searchtext="REAL DEAL SPORTS BAR" payee="10" category="126"/>
+  <asg key="11" name="Magnolia Dental" exact="0" field="1" searchtext="MAGNOLIA DENTAL" payee="11" category="40"/>
+  <asg key="12" name="Thadshika Parthipan" exact="0" field="1" searchtext="THADSHIKA PARTHIPAN" payee="12" category="39"/>
+  <asg key="13" name="Lyft" exact="0" field="1" searchtext="LYFT " payee="13" category="121"/>
+  <asg key="14" name="New Insights Counselling" exact="0" field="1" searchtext="NEW INSIGHTS COUNSELLI" payee="14" category="39"/>
+  <asg key="15" name="Belgian Nursery" exact="0" field="1" searchtext="BELGIAN NURSERY" payee="15" category="58"/>
+  <asg key="16" name="Public Mobile" exact="0" field="1" searchtext="PUBLIC MOBILE" payee="16" category="10"/>
+  <asg key="17" name="7-Eleven" exact="0" field="1" searchtext="7 ELEVEN" payee="17" category="129"/>
   <asg key="18" name="Petro-Canada" exact="0" field="1" searchtext="PETRO-CANADA" payee="18" category="123"/>
-  <asg key="19" name="Cineplex Junxion" exact="0" field="1" searchtext="CINEPLEX" payee="19" category="134"/>
-  <asg key="20" name="Petsmart Inc." exact="0" field="1" searchtext="PETSMART" payee="20" category="136"/>
-  <asg key="21" name="Osmows" exact="0" field="1" searchtext="OSMOWS" payee="21" category="127"/>
-  <asg key="22" name="Pet Valu" exact="0" field="1" searchtext="PET VALU" payee="22" category="136"/>
-  <asg key="23" name="Shell C02197" exact="0" field="1" searchtext="SHELL " payee="23" category="123"/>
-  <asg key="24" name="Purchase Interest" exact="0" field="1" searchtext="PURCHASE INTEREST" payee="24" category="7"/>
-  <asg key="25" name="Dollarama" exact="0" field="1" searchtext="DOLLARAMA" payee="25" category="131"/>
-  <asg key="26" name="Pizza Pizza" exact="0" field="1" searchtext="PIZZA PIZZA" payee="26" category="127"/>
-  <asg key="27" name="Jeff'S Nf Etobicoke" exact="0" field="1" searchtext="JEFF'S NF" payee="27" category="128"/>
-  <asg key="28" name="Petsmart Inc." exact="0" field="1" searchtext="PETSMART" payee="20" category="136"/>
-  <asg key="29" name="Parksmart Inc." exact="0" field="1" searchtext="PARKSMART" payee="28" category="125"/>
-  <asg key="30" name="Petro-Canada" exact="0" field="1" searchtext="PETRO-CANADA" payee="18" category="123"/>
-  <asg key="31" name="Bike Share Toronto Par" exact="0" field="1" searchtext="BIKE SHARE" payee="29" category="122"/>
-  <asg key="32" name="Ikea Etobicoke" exact="0" field="1" searchtext="IKEA " payee="30" category="56"/>
-  <asg key="33" name="Wavey Ceviches" exact="0" field="1" searchtext="WAVEY CEVICHES" payee="31" category="126"/>
-  <asg key="34" name="Costco Wholesale W162" exact="0" field="1" searchtext="COSTCO WHOLESALE" payee="32" category="128"/>
-  <asg key="35" name="Interest Reversal" exact="0" field="1" searchtext="INTEREST REVERSAL" payee="33" category="7"/>
-  <asg key="36" name="Esso Circle K" exact="0" field="1" searchtext="ESSO CIRCLE K" payee="34" category="123"/>
-  <asg key="37" name="Petro-Canada" exact="0" field="1" searchtext="PETRO-CANADA" payee="18" category="123"/>
-  <asg key="38" name="Winners" exact="0" field="1" searchtext="WINNERS" payee="35" category="118"/>
-  <asg key="39" name="Cosimo'S No Frills" exact="0" field="1" searchtext="COSIMO'S NO FRILLS" payee="36" category="128"/>
+  <asg key="19" name="Mountain Warehouse" exact="0" field="1" searchtext="MOUNTAINWAREHOUSE" payee="19" category="118"/>
+  <asg key="20" name="Magicshine" exact="0" field="1" searchtext="MAGICSHINE" payee="20" category="51"/>
+  <asg key="21" name="Anthropic" exact="0" field="1" searchtext="ANTHROPIC" payee="21" category="114"/>
+  <asg key="22" name="Minhs" exact="0" field="1" searchtext="MINHS" payee="22" category="126"/>
+  <asg key="23" name="Walmart" exact="0" field="1" searchtext="WAL-MART" payee="23" category="128"/>
+  <asg key="24" name="Credit Card Payment" exact="0" field="1" searchtext="PAYMENT RECEIVED - THANK YOU" payee="24" category="28"/>
+  <asg key="25" name="Zehrs" exact="0" field="1" searchtext="ZEHRS" payee="25" category="128"/>
+  <asg key="26" name="Buck or Two" exact="0" field="1" searchtext="BUCK OR TWO" payee="26" category="131"/>
+  <asg key="27" name="Marshalls" exact="0" field="1" searchtext="MARSHALLS" payee="27" category="118"/>
+  <asg key="28" name="McDonald's" exact="0" field="1" searchtext="MCDONALD" payee="28" category="127"/>
+  <asg key="29" name="aloSIM" exact="0" field="1" searchtext="ALOSIM" payee="29" category="104"/>
+  <asg key="30" name="Wendy's" exact="0" field="1" searchtext="WENDY'S" payee="30" category="127"/>
+  <asg key="31" name="Hearth (Pearson T1)" exact="0" field="1" searchtext="HEARTH T1" payee="31" category="126"/>
+  <asg key="32" name="Speedway" exact="0" field="1" searchtext="SPEEDWAY" payee="32" category="123"/>
+  <asg key="33" name="Tony's Pizza Napoletana" exact="0" field="1" searchtext="TONYS PIZZA" payee="33" category="126"/>
+  <asg key="34" name="Equator Coffees" exact="0" field="1" searchtext="EQUATOR COFFEES" payee="34" category="126"/>
+  <asg key="35" name="Clipper Transit" exact="0" field="1" searchtext="CLIPPER TRANSIT" payee="35" category="122"/>
+  <asg key="36" name="DigitalOcean" exact="0" field="1" searchtext="DIGITALOCEAN" payee="36" category="20"/>
+  <asg key="37" name="Alcatraz" exact="0" field="1" searchtext="ALCATRAZ" payee="37" category="134"/>
+  <asg key="38" name="Pho Hyunh Hiep" exact="0" field="1" searchtext="PHO HYUNH HIEP" payee="38" category="126"/>
+  <asg key="39" name="Petline Insurance" exact="0" field="1" searchtext="PETLINE INSURANCE" payee="39" category="137"/>
+  <asg key="40" name="PayPal (JCPINEDA)" exact="0" field="1" searchtext="PAYPAL *JCPINEDA" payee="40" category="134"/>
+  <asg key="41" name="Cash Advance Fee" exact="0" field="1" searchtext="CASH ADVANCE FEE" payee="41" category="7"/>
+  <asg key="42" name="Golden State Warriors" exact="0" field="1" searchtext="GOLDEN STATE WARRI" payee="42" category="50"/>
+  <asg key="43" name="Uber" exact="0" field="1" searchtext="UBER *TRIP" payee="43" category="121"/>
+  <asg key="44" name="Square One Insurance" exact="0" field="1" searchtext="SQUARE ONE INSURANCE" payee="44" category="63"/>
+  <asg key="45" name="Veo" exact="0" field="1" searchtext="VEO* CHARGE" payee="45" category="122"/>
+  <asg key="46" name="Il Casaro" exact="0" field="1" searchtext="II CASARO" payee="46" category="126"/>
+  <asg key="47" name="Cochinita" exact="0" field="1" searchtext="COCHINITA" payee="47" category="126"/>
+  <asg key="48" name="Hinodeya Ramen" exact="0" field="1" searchtext="HINODEYA RAMEN" payee="48" category="126"/>
+  <asg key="49" name="Cloudflare" exact="0" field="1" searchtext="CLOUDFLARE" payee="49" category="20"/>
+  <asg key="50" name="Bendicion de Dios" exact="0" field="1" searchtext="BENDICION DE DIOS" payee="50" category="126"/>
+  <asg key="51" name="SFMTA Muni" exact="0" field="1" searchtext="SFMTA" payee="51" category="122"/>
+  <asg key="52" name="Driver's Market" exact="0" field="1" searchtext="DRIVER'S MARKET" payee="52" category="128"/>
+  <asg key="53" name="Nippon Curry" exact="0" field="1" searchtext="NIPPON CURRY" payee="53" category="126"/>
+  <asg key="54" name="Muir Woods" exact="0" field="1" searchtext="MUIR WOODS" payee="54" category="134"/>
+  <asg key="55" name="Lark Creek Grill" exact="0" field="1" searchtext="LARK CREEK GRILL" payee="55" category="126"/>
+  <asg key="56" name="Taste with Andy" exact="0" field="1" searchtext="TASTE WITH ANDY" payee="56" category="126"/>
+  <asg key="57" name="The Pragmatic Studio" exact="0" field="1" searchtext="PRAGMATIC STUDIO" payee="57" category="30"/>
+  <asg key="58" name="Campus Parking" exact="0" field="1" searchtext="CAMPUS PARKING" payee="58" category="125"/>
+  <asg key="59" name="Kelsey's" exact="0" field="1" searchtext="KELSEY" payee="59" category="126"/>
+  <asg key="60" name="Posteo" exact="0" field="1" searchtext="POSTEO" payee="60" category="116"/>
+  <asg key="61" name="Instacart" exact="0" field="1" searchtext="IC* COSTCO BY INSTACAR" payee="1" category="128"/>
+  <asg key="62" name="Etsy" exact="0" field="1" searchtext="Etsy.com" payee="61" category="37"/>
+  <asg key="63" name="Farm to Paw" exact="0" field="1" searchtext="Farm to Paw" payee="62" category="136"/>
+  <asg key="64" name="FortNine" exact="0" field="1" searchtext="FORTNINE" payee="63" category="51"/>
+  <asg key="65" name="Stripe" exact="0" field="1" searchtext="Stripe" payee="64" category="73"/>
+  <asg key="66" name="Card Interest" exact="0" field="1" searchtext="INTEREST ADVANCES" payee="65" category="7"/>
+  <asg key="67" name="Shift Concussion Management" exact="0" field="1" searchtext="SHIFT CONCUSSION" payee="66" category="39"/>
+  <asg key="68" name="Tim Hortons" exact="0" field="1" searchtext="TIM HORTONS" payee="67" category="127"/>
+  <asg key="69" name="The Home Depot" exact="0" field="1" searchtext="THE HOME DEPOT" payee="68" category="54"/>
+  <asg key="70" name="Chewy" exact="0" field="1" searchtext="CHEWY" payee="69" category="136"/>
+  <asg key="71" name="Big Country Raw" exact="0" field="1" searchtext="BIGCOUNTRYR" payee="70" category="136"/>
+  <asg key="72" name="Uber Eats" exact="0" field="1" searchtext="UBEREATS" payee="71" category="126"/>
+  <asg key="73" name="Global Pet Foods" exact="0" field="1" searchtext="GLOBAL PET FOODS" payee="72" category="136"/>
+  <asg key="74" name="No Frills" exact="0" field="1" searchtext="SHANNON &amp; RICHARD" payee="73" category="128"/>
+  <asg key="75" name="Giant Tiger" exact="0" field="1" searchtext="GIANT TIGER" payee="74" category="131"/>
+  <asg key="76" name="Bath &amp; Body Works" exact="0" field="1" searchtext="BODY WORKS" payee="75" category="84"/>
+  <asg key="77" name="Perpetual Motion" exact="0" field="1" searchtext="PERPETUAL MOTION" payee="76" category="51"/>
+  <asg key="78" name="Helmand Kabab" exact="0" field="1" searchtext="HELMAND KABAB" payee="77" category="126"/>
+  <asg key="79" name="Account Transfer" exact="0" field="1" searchtext="TRSF FROM/DE ACCT" payee="78" category="28"/>
+  <asg key="80" name="Staples" exact="0" field="1" searchtext="STAPLES" payee="79" category="131"/>
+  <asg key="81" name="Canadian Tire" exact="0" field="1" searchtext="CANADIAN TIRE" payee="80" category="54"/>
+  <asg key="82" name="Rexall" exact="0" field="1" searchtext="REXALL" payee="81" category="44"/>
+  <asg key="83" name="No Frills" exact="0" field="1" searchtext="NO FRILLS" payee="73" category="128"/>
+  <asg key="84" name="America Latina Grocery" exact="0" field="1" searchtext="AMERICA LATINA GROCERY" payee="82" category="128"/>
+  <asg key="85" name="LCBO" exact="0" field="1" searchtext="LCBO/" payee="83" category="119"/>
+  <asg key="86" name="Stacked Pancake" exact="0" field="1" searchtext="STACKED PANCAKE" payee="84" category="126"/>
+  <asg key="87" name="Ren's Pets" exact="0" field="1" searchtext="REN'S PETS" payee="85" category="136"/>
+  <asg key="88" name="Master Mechanic" exact="0" field="1" searchtext="MASTER MECHANIC" payee="86" category="124"/>
+  <asg key="89" name="Cashback Rewards" exact="0" field="1" searchtext="Cashback/Remises" payee="87" category="59"/>
+  <asg key="90" name="Expedia" exact="0" field="1" searchtext="EXPEDIA" payee="88" category="104"/>
+  <asg key="91" name="Food Basics" exact="0" field="1" searchtext="FOOD BASICS" payee="89" category="128"/>
+  <asg key="92" name="Cursor" exact="0" field="1" searchtext="CURSOR" payee="90" category="114"/>
+  <asg key="93" name="Metro" exact="0" field="1" searchtext="METRO " payee="91" category="128"/>
+  <asg key="94" name="Fixed Gear" exact="0" field="1" searchtext="Fixed Gear" payee="92" category="51"/>
+  <asg key="95" name="Bouchard's Poutinery" exact="0" field="1" searchtext="BOUCHARD'S POUTINERY" payee="93" category="127"/>
+  <asg key="96" name="Ticketmaster" exact="0" field="1" searchtext="TICKETMASTER" payee="94" category="134"/>
+  <asg key="97" name="Mission Thrift Store" exact="0" field="1" searchtext="MISSION THRIFT" payee="95" category="118"/>
+  <asg key="98" name="Glen Erin Animal Hospital" exact="0" field="1" searchtext="GLEN ERIN ANIMAL" payee="96" category="139"/>
+  <asg key="99" name="Shah's Halal" exact="0" field="1" searchtext="SHAH'S HALAL" payee="97" category="127"/>
+  <asg key="100" name="The Outfitters" exact="0" field="1" searchtext="THE OUTFITTERS" payee="98" category="118"/>
+  <asg key="101" name="Subway" exact="0" field="1" searchtext="SUBWAY" payee="99" category="127"/>
+  <asg key="102" name="7-Eleven" exact="0" field="1" searchtext="7-ELEVEN" payee="17" category="129"/>
+  <asg key="103" name="Wok030" exact="0" field="1" searchtext="WOK030" payee="100" category="126"/>
+  <asg key="104" name="Turtle Gas" exact="0" field="1" searchtext="TURTLE GAS" payee="101" category="123"/>
+  <asg key="105" name="Barb's Produce" exact="0" field="1" searchtext="BARB'S PRODUCE" payee="102" category="128"/>
+  <asg key="106" name="Lucky Belly" exact="0" field="1" searchtext="LUCKY BELLY" payee="103" category="126"/>
+  <asg key="107" name="Valet Car Wash" exact="0" field="1" searchtext="VALET CAR WASH" payee="104" category="124"/>
+  <asg key="108" name="eBay" exact="0" field="1" searchtext="eBay" payee="105" category="37"/>
+  <asg key="109" name="Ren's Pets" exact="0" field="1" searchtext="RENS PETS" payee="85" category="136"/>
+  <asg key="110" name="Big Trouble" exact="0" field="1" searchtext="BIG TROUBLE" payee="106" category="126"/>
+  <asg key="111" name="Get Well" exact="0" field="1" searchtext="GET WELL" payee="107" category="119"/>
+  <asg key="112" name="VPN" exact="0" field="1" searchtext="VPN*" payee="108" category="117"/>
+  <asg key="113" name="Costco Wholesale" exact="0" field="1" searchtext="COSTCO WHOLESALE" payee="109" category="128"/>
+  <asg key="114" name="Chuck's Roadhouse" exact="0" field="1" searchtext="CHUCKS ROADHOUSE" payee="110" category="126"/>
+  <asg key="115" name="Buka Maranga" exact="0" field="1" searchtext="BUKA MARANGA" payee="111" category="126"/>
+  <asg key="116" name="Uber" exact="0" field="1" searchtext="UBERTRIP" payee="43" category="121"/>
+  <asg key="117" name="Galaxy Cinemas" exact="0" field="1" searchtext="GALAXY CINEMAS" payee="112" category="130"/>
+  <asg key="118" name="Guelph Rehab Centre" exact="0" field="1" searchtext="GUELPH REHAB" payee="113" category="39"/>
+  <asg key="119" name="Fresh Box Market" exact="0" field="1" searchtext="FRESH BOX MARKET" payee="114" category="128"/>
+  <asg key="120" name="Eggcetra" exact="0" field="1" searchtext="EGGCETRA" payee="115" category="126"/>
+  <asg key="121" name="Walmart" exact="0" field="1" searchtext="WALMART.CA" payee="23" category="128"/>
+  <asg key="122" name="Winners" exact="0" field="1" searchtext="WINNERS" payee="116" category="118"/>
 
   <!-- FinancialRecord category keys used above:
        7: Bank Charges > Service charge
+       10: Bills > Cell Phone
+       20: Bills > On-line/Internet Service
        28: Credit Card Payments/Transfers
-       56: Household > Furnishing
+       30: Education
+       37: Gifts
+       39: Health-care
+       40: Health-care > Dental
+       44: Health-care > Prescriptions
+       50: Hobbies/Leisure > Sporting Events
+       51: Hobbies/Leisure > Sporting Goods
+       54: Home Improvement
+       58: Household > Plants
+       59: Income/Interest
+       63: Insurance > Home-owner's/Renter's
+       73: Miscellaneous
+       84: Personal Care
+       104: Travel/Vacation > Travel
        113: Hobbies/Leisure > Sports Leagues
+       114: Services/Memberships > AI
+       116: Services/Memberships > Email
+       117: Services/Memberships > VPN
        118: Personal Care > Clothing
+       119: Food > Drinks
+       121: Transportation > Uber
        122: Transportation > Public Transit
        123: Transportation > Gasoline
+       124: Transportation > Automobile Maintenance
        125: Transportation > Parking
        126: Food > Dining Out
        127: Food > Fast Food
        128: Food > Groceries
+       129: Food > Snack
+       130: Hobbies/Leisure > Movies
        131: Household > NeededItems
        134: Hobbies/Leisure > Entertainment
        136: Cici > Food
+       137: Cici > Insurance
        139: Cici > Misc
   -->
 
